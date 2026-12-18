@@ -38,23 +38,3 @@ const message = error.status ? error.message : "Internal server error";
  };
 }
 ```
-
-
-
-
-
- <!-- 7.3 -->
-<!-- Nima bo'ladi: Faylga id: 1 yoziladi, Date.now() emas. -->
-<!-- Nega: ...body yoyilganda ichidagi id oldingi id: Date.now() ni bosib ketadi. Token payload'ida faqat id bor, shuning uchun hujumchi boshqa userning id sini olsa, uning profili va kinolariga kira oladi. Bundan tashqari, ...body har qanday ortiqcha maydonni (masalan role) ham faylga yozadi. -->
- Tuzatilgan kod:
-```js
-const { firstname, lastname, username, password } = body;
-const hashedPassword = await bcrypt.hash(password, 12);
-const newUser = {
-id: Date.now(),
-firstname,
-lastname,
-username,
-password: hashedPassword,
-};
-```
